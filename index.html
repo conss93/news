@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무현일보 | 단독 보도</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f5f5;
+      color: #111;
+      font-family: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+      line-height: 1.75;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    .top-bar {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 18px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #666;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-wrap {
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-bottom: 2px solid #111;
+    }
+
+    .logo {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      margin-top: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #555;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      padding: 9px 10px;
+      border-bottom: 1px solid #ddd;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #333;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+
+    .article {
+      padding: 28px 22px 0;
+    }
+
+    .label {
+      display: inline-block;
+      border: 1px solid #111;
+      padding: 2px 8px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.25;
+      letter-spacing: -1.5px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #555;
+      letter-spacing: -0.3px;
+    }
+
+    .meta {
+      margin-top: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e0e0e0;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .reporter {
+      margin-top: 6px;
+      color: #222;
+      font-weight: 700;
+    }
+
+    .share-row {
+      margin-top: 15px;
+      display: flex;
+      gap: 8px;
+      font-family: Arial, sans-serif;
+    }
+
+    .share-btn {
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #555;
+      background: #fafafa;
+    }
+
+    .photo-box {
+      margin: 26px 0 10px;
+      background: #eee;
+      border: 1px solid #ddd;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    .caption {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 24px;
+    }
+
+    .body-text {
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .body-text p {
+      margin: 0 0 22px;
+    }
+
+    .quote-box {
+      border-left: 4px solid #222;
+      padding: 12px 16px;
+      margin: 26px 0;
+      background: #f7f7f7;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .related {
+      margin: 34px 0;
+      padding: 18px;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #ddd;
+      font-family: Arial, sans-serif;
+    }
+
+    .related-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .related ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .comments {
+      margin-top: 36px;
+      padding: 22px;
+      border-top: 8px solid #f1f1f1;
+      font-family: Arial, sans-serif;
+    }
+
+    .comments h2 {
+      margin: 0 0 16px;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .comment {
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .comment-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .comment-text {
+      font-size: 14px;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 24px 22px;
+      border-top: 1px solid #ddd;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #777;
+      background: #fafafa;
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 38px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .body-text {
+        font-size: 17px;
+      }
+
+      .article {
+        padding: 24px 18px 0;
+      }
+
+      .photo-box {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="top-bar">
+      <span>2026년 6월 30일 화요일</span>
+      <span>사회</span>
+    </div>
+
+    <header class="logo-wrap">
+      <div class="logo">무현일보</div>
+      <div class="logo-sub">MUHYUN DAILY NEWS</div>
+    </header>
+
+    <nav class="nav">
+      <span>정치</span>
+      <span>경제</span>
+      <span>사회</span>
+      <span>국제</span>
+      <span>문화</span>
+      <span>오피니언</span>
+    </nav>
+
+    <main class="article">
+      <div class="label">단독</div>
+
+      <h1>
+        정보근, 대금 지급일 앞두고 전모씨에 ‘과도한 압박’…현장 한때 아수라장
+      </h1>
+
+      <div class="subtitle">
+        전모씨 “평소 행실 감안해 선처”…지인들 “예견된 참사”
+      </div>
+
+      <div class="meta">
+        입력 2026.06.30 13:58 &nbsp; 수정 2026.06.30 14:02
+        <div class="reporter">김무현 기자</div>
+
+        <div class="share-row">
+          <span class="share-btn">공유</span>
+          <span class="share-btn">댓글</span>
+          <span class="share-btn">스크랩</span>
+        </div>
+      </div>
+
+      <div class="photo-box">
+        현장 자료사진
+      </div>
+      <div class="caption">
+        정보근 씨와 전모씨 사이의 대금 지급일 갈등이 단톡방 내부에서 논란이 되고 있다. 사진은 기사 내용과 직접 관련 없음.
+      </div>
+
+      <section class="body-text">
+        <p>
+          정보근 씨(33)가 대금 지급일 문제를 둘러싼 갈등 끝에 전모씨에게 과도한 압박을 가하다 현장에서 제지된 것으로 알려졌다.
+        </p>
+
+        <p>
+          30일 무현일보 취재를 종합하면, 정보근 씨는 최근 전모씨와 대금 지급일을 두고 의견 차이를 보이던 중 평소보다 한층 적극적인 방식으로 자신의 입장을 전달했다. 당시 현장에 있던 관계자들은 “말로 시작된 일이 어느 순간 몸으로 설명하는 단계까지 갔다”며 “분위기가 심상치 않았다”고 전했다.
+        </p>
+
+        <p>
+          전모씨는 남성으로, 평소 정보근 씨와 긴밀한 관계를 유지해 온 인물이다. 두 사람은 오래전부터 사적인 친분과 금전 관계가 얽혀 있었던 것으로 알려졌다. 주변에서는 이번 일을 두고 “결국 터질 게 터졌다”는 반응이 나온다.
+        </p>
+
+        <div class="quote-box">
+          “대화로 시작했지만, 어느 순간부터 거리감 조절에 실패한 분위기였다.”
+        </div>
+
+        <p>
+          현장 관계자에 따르면 전모씨는 생명에는 지장이 없으나, 사건 직후 한동안 의자에 앉는 자세가 부자연스러웠던 것으로 전해졌다. 이를 두고 지인들은 “상당히 격렬한 실랑이가 있었던 것 아니냐”는 추측을 내놓고 있다.
+        </p>
+
+        <p>
+          전모씨는 사건 이후 주변에 “이번에는 다소 선을 넘었다”면서도 “정보근 씨의 평소 행실과 인간관계, 그리고 대금 지급 의지를 종합적으로 고려해 선처를 바란다”는 뜻을 밝힌 것으로 알려졌다.
+        </p>
+
+        <p>
+          익명을 요구한 한 단톡방 관계자는 “정보근 씨는 평소에도 표현 방식이 다소 과한 편이었다”며 “전모씨가 놀라긴 했지만, 두 사람의 관계를 고려하면 단순 해프닝으로 정리될 가능성이 크다”고 말했다.
+        </p>
+
+        <p>
+          전문가들은 이번 사안을 단순한 금전 갈등으로만 보기 어렵다고 분석했다. 한 관계자는 “대금 지급일, 오래된 친분, 거리감 조절 실패가 복합적으로 얽힌 사건”이라며 “가까운 사이일수록 선을 지키는 것이 중요하다”고 말했다.
+        </p>
+
+        <p>
+          정보근 씨는 현재까지 공식 입장을 내놓지 않고 있다. 다만 단톡방 내부에서는 “또 시작이다”, “전모씨가 보살이다”, “이 정도면 지급일을 앞당겨야 한다”는 반응이 이어지고 있다.
+        </p>
+      </section>
+
+      <section class="related">
+        <div class="related-title">관련 기사</div>
+        <ul>
+          <li>대금 지급일 앞두고 반복되는 긴장 관계…단톡방 내부 피로감 커져</li>
+          <li>전문가 “가까운 사이일수록 거리감 조절 중요”</li>
+          <li>지인들 “전모씨가 선처 요청한 것 자체가 대단한 일”</li>
+        </ul>
+      </section>
+    </main>
+
+    <section class="comments">
+      <h2>댓글 4</h2>
+
+      <div class="comment">
+        <div class="comment-name">ㅇㅇ</div>
+        <div class="comment-text">전모씨가 보살이네 진짜ㅋㅋㅋ</div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-name">단톡방관계자</div>
+        <div class="comment-text">이건 이미 예견된 참사였다.</div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-name">익명</div>
+        <div class="comment-text">대금 지급일을 앞당기는 게 근본 대책입니다.</div>
+      </div>
+
+      <div class="comment">
+        <div class="comment-name">사회부</div>
+        <div class="comment-text">후속 보도 기다립니다.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      무현일보 · 사회부<br />
+      Copyright © Muhyun Daily News. All rights reserved.
+    </footer>
+
+  </div>
+</body>
+</html>
